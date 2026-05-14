@@ -1,7 +1,7 @@
 // src/lib/prisma.ts
 import { Pool } from 'pg'
 import { PrismaPg } from '@prisma/adapter-pg'
-import { PrismaClient } from '../../prisma/generated/client'
+import { PrismaClient } from '@prisma/client'
 
 const prismaClientSingleton = () => {
   // 1. Buat koneksi pool dari library native database

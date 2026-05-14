@@ -1,31 +1,74 @@
 @import "tailwindcss";
 
 :root {
-  /* Paksa variabel warna utama agar konsisten dengan theme.css */
-  --background: #eae8fc;
-  --foreground: #0f172a;
-  --primary: #3730A3;
-  --primary-container: #E2E1FF; /* Biru muda untuk kontainer */
-  --on-primary: #ffffff;
-  --surface: #f8f9ff;
-  --outline-variant: #e2e8f0;
+  /* --- PALET WARNA UTAMA --- */
+  /* Diambil dari Image 2: Primary (#3730A3), Secondary (#10B981), Tertiary (#E11D48), Neutral (#64748B) */
+  
+  --background: #f8faff; /* Latar belakang aplikasi (Sangat muda/Lavender) */
+  --foreground: #1e293b; /* Teks utama */
+  
+  --card: #ffffff;
+  --card-foreground: #1e293b;
+  
+  --primary: #3730A3; /* Purple (Warna Utama) */
+  --primary-foreground: #ffffff;
+  
+  --secondary: #10B981; /* Green (Secondary) */
+  --secondary-foreground: #ffffff;
+  
+  --destructive: #E11D48; /* Red/Pink (Tertiary) */
+  --destructive-foreground: #ffffff;
+  
+  --muted: #f1f5f9;
+  --muted-foreground: #64748B; /* Neutral */
+  
+  --accent: #f1f5f9;
+  --accent-foreground: #3730A3;
+  
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #3730A3;
+
+  /* Sidebar Specific Colors */
+  --sidebar-background: #ffffff;
+  --sidebar-foreground: #1e293b;
+  --sidebar-primary: #3730A3;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #3730A3;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #3730A3;
+
+  --radius: 0.75rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
-  --color-primary-container: var(--primary-container);
-  --color-surface: var(--surface);
-  --color-outline-variant: var(--outline-variant);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-sidebar: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
   
-  /* Tambahkan spacing agar class seperti px-margin-desktop jalan */
   --spacing-margin-desktop: 32px;
-  --spacing-xl: 32px;
-  --spacing-lg: 24px;
-  --spacing-md: 16px;
-  --spacing-sm: 8px;
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
 }
+
 
 /* HAPUS @media (prefers-color-scheme: dark) agar tidak jadi hitam otomatis */
 
