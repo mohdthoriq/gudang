@@ -63,7 +63,7 @@ export function ModelListFeature() {
                     <div>
                         <Button 
                             className="bg-[#2b4cc4] hover:bg-[#233da1] text-white px-4 py-2 rounded-lg font-medium transition-all"
-                            onClick={() => router.push('/products/add')}
+                            onClick={() => router.push('/model/add')}
                         >
                             <Plus className='mr-2 h-4 w-4' />
                             Tambah Model

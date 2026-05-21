@@ -43,13 +43,13 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
         <DropdownMenuSeparator />
         
         {/* View Details - Bisa diarahkan ke halaman detail khusus model */}
-        <DropdownMenuItem onClick={() => router.push(`/inventory/models/${model.id}`)}>
+        <DropdownMenuItem onClick={() => router.push(`/model/${model.id}`)}>
           <Eye className='mr-2 h-3.5 w-3.5 text-muted-foreground' />
           Lihat Detail
         </DropdownMenuItem>
 
         {/* Edit - Diarahkan ke folder model-form yang terpisah */}
-        <DropdownMenuItem onClick={() => router.push(`/inventory/models/${model.id}/edit`)}>
+        <DropdownMenuItem onClick={() => router.push(`/model/edit?id=${model.id}`)}>
           <Edit className='mr-2 h-3.5 w-3.5 text-muted-foreground' />
           Edit Model
         </DropdownMenuItem>

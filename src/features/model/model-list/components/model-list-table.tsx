@@ -249,7 +249,7 @@ function TableRows({
                     key={row.id}
                     data-state={row.getIsSelected() && 'selected'}
                     className='group/row hover:bg-muted/50 cursor-pointer'
-                    onClick={() => { setCurrentRow(row.original); router.push('/dashboard/master/model/edit?id=' + row.original.id) }}
+                    onClick={() => { setCurrentRow(row.original); router.push('/model/edit?id=' + row.original.id) }}
                 >
                     {row.getVisibleCells().map((cell) => (
                         <TableCell
