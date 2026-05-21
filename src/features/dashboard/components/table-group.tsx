@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import { TransactionItem } from "../types";
 import { cn } from "@/lib/utils";
 import { 
@@ -15,6 +18,20 @@ interface TableGroupProps {
 }
 
 export const TableGroup = ({ transactions }: TableGroupProps) => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 5;
+
+  // Reset to first page if transactions count changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [transactions.length]);
+
+  const totalPages = Math.ceil(transactions.length / itemsPerPage);
+  const paginatedTransactions = transactions.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
@@ -38,14 +55,14 @@ export const TableGroup = ({ transactions }: TableGroupProps) => {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {transactions.length === 0 ? (
+            {paginatedTransactions.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">
                   Belum ada transaksi hari ini.
                 </TableCell>
               </TableRow>
             ) : (
-              transactions.map((t) => (
+              paginatedTransactions.map((t) => (
                 <TableRow key={t.id} className="hover:bg-muted/20 transition-colors group">
                   <TableCell>
                     <div className={cn(
@@ -94,13 +111,25 @@ export const TableGroup = ({ transactions }: TableGroupProps) => {
         {/* Footer Tabel */}
         <div className="px-6 py-3 bg-muted/10 border-t border-border flex justify-between items-center">
           <span className="text-[11px] text-muted-foreground">
-            Showing {transactions.length} of 128 transactions
+            Showing {transactions.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1} to {Math.min(transactions.length, currentPage * itemsPerPage)} of {transactions.length} transactions
           </span>
           <div className="flex gap-1">
-            <Button variant="outline" size="icon" className="h-7 w-7" disabled>
+            <Button 
+              variant="outline" 
+              size="icon" 
+              className="h-7 w-7" 
+              onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+              disabled={currentPage === 1}
+            >
               <span className="material-symbols-outlined text-sm">chevron_left</span>
             </Button>
-            <Button variant="outline" size="icon" className="h-7 w-7">
+            <Button 
+              variant="outline" 
+              size="icon" 
+              className="h-7 w-7"
+              onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+              disabled={currentPage === totalPages || totalPages === 0}
+            >
               <span className="material-symbols-outlined text-sm">chevron_right</span>
             </Button>
           </div>

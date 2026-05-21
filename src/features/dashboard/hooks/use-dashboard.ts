@@ -1,32 +1,36 @@
-"use client";
+import { useQuery } from '@tanstack/react-query'
+import type { ApiResponse } from '@/types'
+import { DashboardStats, TransactionItem } from '../types'
+import apiClient from '@/lib/api-client'
 
-import { useState, useEffect } from "react";
-import { getDashboardData } from "../action";
-import { DashboardStats, TransactionItem } from "../types";
-import { toast } from "sonner";
+// Definisikan tipe balikan dari endpoint backend Anda
+export interface MainDashboardData {
+  stats: DashboardStats
+  transactions: TransactionItem[]
+}
 
-export const useDashboard = () => {
-  const [data, setData] = useState<{ stats: DashboardStats; transactions: TransactionItem[] } | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+export function useDashboardQuery() {
+  return useQuery({
+    queryKey: ['DASHBOARD', 'MAIN_OVERVIEW'],
+    queryFn: async () => {
+      // 1. Ambil data mentah dari Backend
+      const response = await apiClient.get('/dashboard')
+      const rawData = response.data.data
 
-  useEffect(() => {
-    async function load() {
-      setIsLoading(true);
-      try {
-        const result = await getDashboardData();
-        if (!result.success) {
-          toast.error(result.message);
-          return;
-        }
-        setData({ stats: result.stats!, transactions: result.transactions! });
-      } catch (e) {
-        toast.error("Gagal mengambil data dari database");
-      } finally {
-        setIsLoading(false);
+      // 2. 🚀 TERJEMAHKAN KE FORMAT FRONTEND (ADAPTER)
+      const formattedData: MainDashboardData = {
+        stats: {
+          totalStock: rawData.overview.totalStock,
+          lowStock: rawData.overview.lowStockSkus,
+          modelsCount: rawData.overview.activeModels,
+        },
+        // Karena isi array-nya (id, type, sku, dll) sudah sama, 
+        // kita bisa langsung pindahkan dari recentMovements ke transactions
+        transactions: rawData.recentMovements 
       }
-    }
-    load();
-  }, []);
 
-  return { data, isLoading };
-};
+      // 3. Kembalikan data yang sudah rapi ke UI
+      return formattedData
+    },
+  })
+}

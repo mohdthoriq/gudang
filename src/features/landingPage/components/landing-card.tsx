@@ -20,7 +20,7 @@ export const LandingCard = ({
   return (
     <Card className={cn(
       "flex flex-col justify-between overflow-hidden border-border transition-all duration-300",
-      "bg-card text-card-foreground shadow-sm hover:shadow-md", // Menggunakan variabel dari theme.css
+      "bg-white text-card-foreground shadow-sm hover:shadow-md", // Menggunakan variabel dari theme.css
       isMain ? "col-span-12 lg:col-span-8 min-h-[400px]" : "col-span-12 lg:col-span-4"
     )}>
       <CardHeader className="pb-0">

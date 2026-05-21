@@ -1,13 +1,13 @@
 "use client";
 
-import { useDashboard } from "./hooks/use-dashboard";
+import { useDashboardQuery } from "./hooks/use-dashboard";
 import { StatCard } from "./components/stat-card";
 import { TableGroup } from "./components/table-group";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function DashboardFeature() {
-  const { data, isLoading } = useDashboard();
+  const { data, isLoading } = useDashboardQuery();
 
   if (isLoading) {
     return (
@@ -44,10 +44,6 @@ export default function DashboardFeature() {
            <Button variant="outline" className="rounded-xl h-11 px-6 border-border">
              Cetak Laporan
            </Button>
-           <Button className="bg-primary hover:bg-primary/90 text-white gap-2 rounded-xl h-11 px-6 shadow-lg shadow-primary/20">
-             <span className="material-symbols-outlined text-lg">add</span> 
-             Update Stok
-           </Button>
         </div>
       </div>
 
@@ -55,28 +51,28 @@ export default function DashboardFeature() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatCard 
           label="Total Stok Barang" 
-          value={data?.stats.totalStock?.toLocaleString('id-ID') || 0} 
+          value={data?.stats?.totalStock?.toLocaleString('id-ID') || 0}
           icon="inventory_2" 
           variant="primary" 
           subText="Total unit di semua lokasi" 
         />
         <StatCard 
           label="Stok Menipis" 
-          value={data?.stats.lowStock || 0} 
+          value={data?.stats?.lowStock?.toLocaleString('id-ID') || 0} 
           icon="warning" 
           variant="error" 
           subText="Item di bawah batas minimum" 
         />
         <StatCard 
           label="Total Model Baju" 
-          value={data?.stats.modelsCount || 0} 
+          value={data?.stats?.modelsCount || 0} 
           icon="category" 
           variant="primary" 
           subText="Kategori model aktif" 
         />
         <StatCard 
           label="Aktivitas Hari Ini" 
-          value={data?.transactions.length || 0} 
+          value={data?.transactions?.length || 0} 
           icon="history" 
           variant="secondary" 
           subText="Mutasi barang masuk/keluar" 
@@ -117,22 +113,6 @@ export default function DashboardFeature() {
                    <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-wider mb-1">Terakhir Update</p>
                    <p className="text-xs font-mono font-medium">{new Date().toLocaleString('id-ID')}</p>
                 </div>
-             </div>
-          </div>
-
-          {/* Banner Optimasi (Optional) */}
-          <div className="rounded-2xl overflow-hidden relative border border-border h-[200px] shadow-sm">
-             <div className="absolute inset-0 bg-primary/10">
-                <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]" />
-             </div>
-             <div className="absolute inset-0 p-6 flex flex-col justify-center">
-                <h4 className="text-primary font-bold text-lg mb-1">Butuh Bantuan?</h4>
-                <p className="text-muted-foreground text-xs mb-4 leading-relaxed">
-                  Hubungi tim IT jika ada kendala pada sinkronisasi stok atau printer label.
-                </p>
-                <Button variant="outline" className="w-full border-primary text-primary hover:bg-primary/5 rounded-xl h-10 text-xs font-bold">
-                  Buka Tiket Support
-                </Button>
              </div>
           </div>
         </div>

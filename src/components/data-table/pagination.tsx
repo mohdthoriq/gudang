@@ -29,18 +29,8 @@ export function DataTablePagination<TData>({
   const pageNumbers = getPageNumbers(currentPage, totalPages)
 
   return (
-    <div
-      className={cn(
-        'flex items-center justify-between overflow-clip px-2',
-        '@max-2xl/content:flex-col-reverse @max-2xl/content:gap-4',
-        className
-      )}
-      style={{ overflowClipMargin: 1 }}
-    >
+    <div className={cn('flex items-center justify-between px-2 py-4', className)}>
       <div className='flex w-full items-center justify-between'>
-        <div className='flex w-[100px] items-center justify-center text-sm font-medium @2xl/content:hidden'>
-          Halaman {currentPage} dari {totalPages}
-        </div>
         <div className='flex items-center gap-2 @max-2xl/content:flex-row-reverse'>
           <Select
             value={`${table.getState().pagination.pageSize}`}
@@ -48,8 +38,8 @@ export function DataTablePagination<TData>({
               table.setPageSize(Number(value))
             }}
           >
-            <SelectTrigger className='h-8 w-[70px]'>
-              <SelectValue placeholder={table.getState().pagination.pageSize} />
+            <SelectTrigger className='h-9 w-[70px]'>
+              <SelectValue placeholder={`${table.getState().pagination.pageSize}`} />
             </SelectTrigger>
             <SelectContent side='top'>
               {[10, 20, 30, 40, 50].map((pageSize) => (
@@ -59,7 +49,7 @@ export function DataTablePagination<TData>({
               ))}
             </SelectContent>
           </Select>
-          <p className='hidden text-sm font-medium sm:block'>Baris per halaman</p>
+           <p className='hidden text-sm font-medium sm:block'>Baris per halaman</p>
         </div>
       </div>
 
@@ -74,7 +64,7 @@ export function DataTablePagination<TData>({
             onClick={() => table.setPageIndex(0)}
             disabled={!table.getCanPreviousPage()}
           >
-            <span className='sr-only'>Pergi ke halaman pertama</span>
+            <span className='sr-only'>pergi ke kehalaman pertama</span>
             <DoubleArrowLeftIcon className='h-4 w-4' />
           </Button>
           <Button
@@ -83,44 +73,43 @@ export function DataTablePagination<TData>({
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            <span className='sr-only'>Pergi ke halaman sebelumnya</span>
+            <span className='sr-only'>pergi kehalaman sebelumnya</span>
             <ChevronLeftIcon className='h-4 w-4' />
           </Button>
 
-          {/* Page number buttons */}
-          {pageNumbers.map((pageNumber, index) => (
-            <div key={`${pageNumber}-${index}`} className='flex items-center'>
-              {pageNumber === '...' ? (
+          {pageNumbers.map((pageNumbers, index) => (
+            <div key={`${pageNumbers}-${index}`} className='flex items-center'>
+              {pageNumbers === '...' ? (
                 <span className='text-muted-foreground px-1 text-sm'>...</span>
               ) : (
                 <Button
-                  variant={currentPage === pageNumber ? 'default' : 'outline'}
+                  variant={currentPage === pageNumbers ? 'default' : 'outline'}
                   className='h-8 min-w-8 px-2'
-                  onClick={() => table.setPageIndex((pageNumber as number) - 1)}
+                  onClick={() => table.setPageIndex(Number(pageNumbers) - 1)}
+                  disabled={currentPage === pageNumbers}
                 >
-                  <span className='sr-only'>Pergi ke halaman {pageNumber}</span>
-                  {pageNumber}
+                  <span className='sr-only'>pergi kehalaman {pageNumbers}</span>
+                  {pageNumbers}
                 </Button>
               )}
             </div>
           ))}
-
           <Button
             variant='outline'
-            className='size-8 p-0'
+            className='h-8 min-w-8 px-2'
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            <span className='sr-only'>Pergi ke halaman berikutnya</span>
+            <span className='sr-only'>pergi kehalaman berikutnya</span>
             <ChevronRightIcon className='h-4 w-4' />
           </Button>
           <Button
             variant='outline'
-            className='size-8 p-0 @max-md/content:hidden'
+            className='h-8 min-w-8 px-2'
             onClick={() => table.setPageIndex(table.getPageCount() - 1)}
             disabled={!table.getCanNextPage()}
           >
-            <span className='sr-only'>Pergi ke halaman terakhir</span>
+            <span className='sr-only'>pergi kehalaman terakhir</span>
             <DoubleArrowRightIcon className='h-4 w-4' />
           </Button>
         </div>

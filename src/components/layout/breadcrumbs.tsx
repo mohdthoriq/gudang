@@ -110,7 +110,7 @@ export function Breadcrumbs() {
                   <BreadcrumbPage>
                     <Link
                       href={item.href}
-                      className='text-muted-foreground hover:text-foreground transition-colors tracking-wide'
+                      className='text-muted-foreground tracking-wide'
                     >
                       {item.title}
                     </Link>

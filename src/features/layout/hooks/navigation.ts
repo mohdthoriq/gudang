@@ -1,9 +1,9 @@
 import { 
   LayoutDashboard, 
-  Layers, 
-  Box, 
-  ArrowLeftRight, 
-  History 
+  BookOpen, 
+  Package, 
+  History, 
+  Settings 
 } from "lucide-react";
 
 export const NAV_ITEMS = [
@@ -13,33 +13,23 @@ export const NAV_ITEMS = [
     icon: LayoutDashboard,
   },
   {
-    title: "Data Master",
-    url: "/dashboard/master",
-    icon: Layers,
-    children: [
-      { title: "Grup", url: "/dashboard/master/group" },
-      { title: "Kategori", url: "/dashboard/master/category" },
-      { title: "Model", url: "/dashboard/master/model" },
-    ],
+    title: "Model Catalog",
+    url: "/model",
+    icon: BookOpen,
   },
   {
-    title: "Inventaris (Varian)",
+    title: "Stock Control",
     url: "/dashboard/variant",
-    icon: Box,
+    icon: Package,
   },
   {
-    title: "Transaksi Stok",
-    url: "/dashboard/transaction",
-    icon: ArrowLeftRight,
-  },
-  {
-    title: "Riwayat",
+    title: "Order History",
     url: "/dashboard/history",
     icon: History,
   },
   {
-    title: "Feature",
-    url: "/feature",
-    icon: Layers,
+    title: "System Setup",
+    url: "/dashboard/settings",
+    icon: Settings,
   },
 ];

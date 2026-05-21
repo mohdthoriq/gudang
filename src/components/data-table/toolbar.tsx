@@ -97,13 +97,13 @@ export function DataTableToolbar<TData>({
         )}
       </div>
       <div className='flex items-center space-x-2'>
-        {children}
         <Input
           placeholder={searchPlaceholder}
           value={searchValue}
           onChange={(event) => setSearchValue(event.target.value)}
           className='h-8 w-[150px] lg:w-[250px]'
         />
+        {children}
       </div>
     </div>
   )

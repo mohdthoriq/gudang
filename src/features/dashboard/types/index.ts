@@ -2,16 +2,14 @@ export interface DashboardStats {
   totalStock: number;
   lowStock: number;
   modelsCount: number;
-  efficiency: string;
 }
 
 export interface TransactionItem {
   id: string;
-  type: "IN" | "OUT";
+  type: string;
   sku: string;
   description: string;
   location: string;
-  qty: number;
-  status: string;
+  qty: string; 
   time: string;
 }

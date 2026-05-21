@@ -39,9 +39,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Package className="size-5" />
           </div>
-          <span className="font-bold text-sidebar-foreground tracking-tight">
-            Inventory Control
-          </span>
         </div>
       </SidebarHeader>
 
