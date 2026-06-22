@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Models from "@/features/model/model-list";
 
 export const metadata = {
@@ -6,5 +7,9 @@ export const metadata = {
 };
 
 export default function ModelPage() {
-  return <Models />;
+  return (
+    <Suspense fallback={<div className="p-6 text-muted-foreground">Memuat data...</div>}>
+      <Models />
+    </Suspense>
+  );
 }

@@ -10,8 +10,9 @@ export function Header({ className, fixed, children, ...props }: HeaderProps) {
   return (
     <header
       className={cn(
-        'bg-header shadow-sm z-50 h-16',
-        fixed && 'header-fixed peer/header sticky top-0 w-[inherit]',
+        'bg-header shadow-sm z-50 h-16 w-full',
+        // GANTI DI SINI: Gunakan 'fixed top-0 left-0' sebagai pengganti sticky
+        fixed && 'header-fixed peer/header sticky top-0 left-0', 
         className
       )}
       {...props}

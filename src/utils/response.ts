@@ -1,4 +1,4 @@
-// src/utils/response.ts
+// src/app/utils/response.ts
 import { NextResponse } from "next/server";
 
 // Format untuk respons sukses

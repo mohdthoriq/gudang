@@ -3,7 +3,6 @@
 import { useRouter } from 'next/navigation'
 import { MoreHorizontal, Edit, Trash2, Eye } from 'lucide-react'
 import { type Row } from '@tanstack/react-table'
-import { type ModelListItem } from '../types'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -14,9 +13,10 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useBulkDeleteModelMutation } from '../hooks/use-model-list-mutation'
+import { ModelData } from '@/types/domain/model'
 
 interface DataTableRowActionsProps {
-  row: Row<ModelListItem>
+  row: Row<ModelData>
 }
 
 export function DataTableRowActions({ row }: DataTableRowActionsProps) {
@@ -49,7 +49,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
         </DropdownMenuItem>
 
         {/* Edit - Diarahkan ke folder model-form yang terpisah */}
-        <DropdownMenuItem onClick={() => router.push(`/model/edit?id=${model.id}`)}>
+        <DropdownMenuItem onClick={() => router.push(`/model/${model.id}/edit`)}>
           <Edit className='mr-2 h-3.5 w-3.5 text-muted-foreground' />
           Edit Model
         </DropdownMenuItem>

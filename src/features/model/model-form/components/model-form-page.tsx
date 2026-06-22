@@ -1,7 +1,7 @@
 'use client'
 
 import { useGlobalDialogStore } from "@/stores/global-dialog-store"
-import type { ModelData } from "../hooks/use-model-form-query"
+import { useGroupsQuery, useCategoriesQuery } from "../hooks/use-model-form-query"
 import { useModelsForm } from "../hooks/use-model-form"
 import { CheckCircle2Icon, Loader2 } from "lucide-react"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, Sele
 import { FormShortcutButton } from "@/components/forms/form-shortcut-button"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
+import { ModelData } from "@/types/domain/model"
 
 type ModelsFormContentProps = {
     currentRow?: ModelData | null
@@ -24,13 +25,8 @@ export function ModelsFormContent({
 }:ModelsFormContentProps){
     const { openDialog } = useGlobalDialogStore()
 
-    // Uncomment ini nanti jika hook-nya sudah ada
-    // const { data: groups } = useGroupsQuery()
-    // const { data: categories } = useCategoriesQuery()
-  
-    // Mock data sementara agar tidak error saat di-copy paste
-    const groups = { data: [{ id: '1', name: 'Group A' }] }
-    const categories = { data: [{ id: '1', name: 'Category X' }] }
+    const { data: groups } = useGroupsQuery()
+    const { data: categories } = useCategoriesQuery()
 
 
     const { form, onSubmit, isSubmitting, errorMessage } = useModelsForm({
@@ -70,7 +66,7 @@ return (
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    {groups?.data.map((group: any) => (
+                    {groups?.map((group: any) => (
                       <SelectItem key={group.id} value={group.id}>
                         {group.name}
                       </SelectItem>
@@ -108,7 +104,7 @@ return (
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    {categories?.data.map((category: any) => (
+                    {categories?.map((category: any) => (
                       <SelectItem key={category.id} value={category.id}>
                         {category.name}
                       </SelectItem>
@@ -147,7 +143,7 @@ return (
           {!isModal && (
             <Button
               type='button'
-              variant='outline'
+              variant='soft'
               onClick={() => history.back()}
             >
               Batal

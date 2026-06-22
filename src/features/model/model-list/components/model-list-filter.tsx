@@ -93,7 +93,7 @@ export function ModelListFilter({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant='outline' className={cn('h-9 gap-2 border-slate-200 text-slate-600', className)}>
+        <Button variant='soft' className={cn('h-9 gap-2', className)}>
           <FilterIcon className='size-4' />
           Filter
           {activeFilterCount > 0 && (

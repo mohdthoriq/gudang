@@ -1,16 +1,17 @@
 import { useState } from 'react'
-import type { ModelListItem } from '../types' // Pastikan path import tipe data ini sudah benar
+// import type { ModelListItem } from '../types' // Pastikan path import tipe data ini sudah benar
 import { AlertCircle, Trash2 } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { ConfirmDialog } from '@/components/dialog/confirm.dialog'
+import { ModelData } from '@/types/domain/model'
 
 interface ModelsBulkDeleteDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   onConfirm: (ids: string[]) => void
-  selectedRows: ModelListItem[]
+  selectedRows: ModelData[]
   isLoading?: boolean
 }
 

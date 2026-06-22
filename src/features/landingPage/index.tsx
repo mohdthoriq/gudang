@@ -7,9 +7,7 @@ import { Footer } from './components/landing-footer';
 export default function LandingPageFeature() {
   return (
     <div className="bg-background text-foreground min-h-screen flex flex-col">
-      {/* Navigation Bar */}
-      <Navbar />
-      
+
       {/* Main Content */}
       <main className="flex-grow pt-16 hero-gradient">
         {/* Hero Section: Judul Utama & CTA */}

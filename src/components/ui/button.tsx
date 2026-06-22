@@ -8,6 +8,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+          soft: 'border border-border bg-surface text-surface-foreground shadow-sm hover:shadow-md hover:bg-accent/50 dark:bg-input/30',
         default:
           'bg-primary text-primary-foreground shadow-xs hover:bg-primary/90',
         destructive:

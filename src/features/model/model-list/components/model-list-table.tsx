@@ -1,7 +1,6 @@
 "use client"
 
 import { use, useEffect, useState } from 'react'
-import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 import {
     flexRender,
     getCoreRowModel,
@@ -17,12 +16,11 @@ import {
 } from '@tanstack/react-table'
 import { Trash2 } from 'lucide-react'
 
-import { cn } from '@/lib/utils'
+// import { cn } from '@/lib/utils'
 import { useModels } from './model-list-provider'
 import { modelColumns } from './model-list-columns'
 
-import { NavigateFn, useTableUrlState } from '@/hooks/use-table-url-state'
-import { ModelListItem } from '../types'
+import { useTableUrlState } from '@/hooks/use-table-url-state'
 
 import {
     Table,
@@ -45,17 +43,17 @@ import {
 import { useBulkDeleteModelMutation } from '../hooks/use-model-list-mutation'
 import { ModelListFilter } from './model-list-filter'
 import { ModelsBulkDeleteDialog } from './model-list-bulk-delete-dialog'
+import { ModelData } from '@/types/domain/model'
+import { cn } from '@/lib/utils'
+import { useRouter } from 'next/navigation'
 
-type ModelTableProps = {
-    search: Record<string, unknown>
-    navigate: NavigateFn
-}
-
-export function ModelTable({ search, navigate }: ModelTableProps) {
+export function ModelTable() {
     const {
         modelsData,
-        pagination: serverPagination,
-        isLoading
+        isLoading,
+        isFetching,
+        search,
+        navigate,
     } = useModels()
 
     const [rowSelection, setRowSelection] = useState({})
@@ -66,16 +64,14 @@ export function ModelTable({ search, navigate }: ModelTableProps) {
 
     const {
         columnFilters,
-        pagination,
         globalFilter,
         onColumnFiltersChange,
-        onPaginationChange,
+        // onPaginationChange,
         onGlobalFilterChange,
-        ensurePageInRange
+        // ensurePageInRange
     } = useTableUrlState({
         search,
         navigate,
-        pagination: { defaultPage: 1, defaultPageSize: 10, pageSizeKey: 'limit' },
         globalFilter: { enabled: true, key: 'search' }
     })
 
@@ -83,29 +79,24 @@ export function ModelTable({ search, navigate }: ModelTableProps) {
         data: modelsData,
         columns: modelColumns,
         state: {
+            sorting,
             rowSelection,
-            columnVisibility,
-            pagination: {
-                pageIndex: (serverPagination?.page || 1) - 1,
-                pageSize: serverPagination?.limit || 10,
-            },
-            globalFilter,
             columnFilters,
+            columnVisibility,
+            globalFilter,
         },
-        manualPagination: true,
+        // manualPagination: true,
         manualFiltering: true,
         manualSorting: true,
-        pageCount: serverPagination.total_pages,
-        rowCount: serverPagination?.total,
         enableRowSelection: true,
         getRowId: (row) => row.id,
         onGlobalFilterChange,
-        onPaginationChange,
+        // onPaginationChange,
         onColumnFiltersChange,
         onRowSelectionChange: setRowSelection,
         onSortingChange: setSorting,
         onColumnVisibilityChange: setColumnVisibility,
-        getPaginationRowModel: getPaginationRowModel(),
+        // getPaginationRowModel: getPaginationRowModel(),
         getCoreRowModel: getCoreRowModel(),
         getFilteredRowModel: getFilteredRowModel(),
         getSortedRowModel: getSortedRowModel(),
@@ -113,11 +104,11 @@ export function ModelTable({ search, navigate }: ModelTableProps) {
         getFacetedUniqueValues: getFacetedUniqueValues(),
     })
 
-    useEffect(() => {
-        if (serverPagination.total_pages !== 1) {
-            ensurePageInRange(serverPagination.total_pages)
-        }
-    }, [serverPagination.total_pages, ensurePageInRange])
+    // useEffect(() => {
+    //     if (serverPagination?.totalPages && serverPagination.totalPages !== 0) {
+    //         ensurePageInRange(serverPagination.totalPages)
+    //     }
+    // }, [serverPagination?.totalPages, ensurePageInRange])
 
 
     const selectedRows = table.getFilteredSelectedRowModel().rows.map((row) => row.original)
@@ -128,22 +119,22 @@ export function ModelTable({ search, navigate }: ModelTableProps) {
             'flex flex-1 flex-col gap-4'
         )}>
             {/* Toolbar Utama */}
-            <DataTableToolbar table={table} searchPlaceholder='Cari Model, SKU, atau Kategori...'>
+            <DataTableToolbar table={table} searchPlaceholder='Cari ...'>
                 <ModelListFilter search={search} navigate={navigate} />
             </DataTableToolbar>
 
             {/* Kontainer Tabel */}
-            <div className='overflow-hidden rounded-lg border border-slate-200 bg-white'>
+            <div className="rounded-xl border border-border bg-card overflow-hidden shadow-sm">
                 <Table>
-                    <TableHeader>
+                    <TableHeader className="bg-muted/30">
                         {table.getHeaderGroups().map((headerGroup) => (
-                            <TableRow key={headerGroup.id} className='group/row'>
+                            <TableRow key={headerGroup.id} className="hover:bg-transparent">
                                 {headerGroup.headers.map((header) => (
                                     <TableHead
                                         key={header.id}
                                         colSpan={header.colSpan}
                                         className={cn(
-                                            'bg-white group-hover/row:bg-muted group-data-[state=selected]/row:bg-muted',
+                                            "font-bold text-[10px] uppercase tracking-widest",
                                             header.column.columnDef.meta?.className,
                                             header.column.columnDef.meta?.thClassName
                                         )}
@@ -161,7 +152,7 @@ export function ModelTable({ search, navigate }: ModelTableProps) {
                     </TableHeader>
 
                     <TableBody>
-                        {isLoading ? (
+                        {isLoading || isFetching ? (
                             <TableLoading columnCount={table.getVisibleFlatColumns().length} />
                         ) : table.getRowModel().rows?.length ? (
                             <TableRows table={table} />
@@ -173,7 +164,6 @@ export function ModelTable({ search, navigate }: ModelTableProps) {
             </div>
 
             {/* Navigasi & Aksi Massal */}
-            <DataTablePagination table={table} className='mt-auto' />
 
             <DataTableBulkActions table={table} entityName='model'>
                 <Tooltip>
@@ -235,7 +225,7 @@ function TableLoading({ columnCount }: { columnCount: number }) {
 function TableRows({
     table,
 }: {
-    table: TanstackTable<ModelListItem>,
+    table: TanstackTable<ModelData>,
 }) {
     const router = useRouter()
     const {
@@ -248,8 +238,8 @@ function TableRows({
                 <TableRow
                     key={row.id}
                     data-state={row.getIsSelected() && 'selected'}
-                    className='group/row hover:bg-muted/50 cursor-pointer'
-                    onClick={() => { setCurrentRow(row.original); router.push('/model/edit?id=' + row.original.id) }}
+                    className="hover:bg-muted/20 transition-colors cursor-pointer group"
+                    onClick={() => { setCurrentRow(row.original); router.push('/model/' + row.original.id) }}
                 >
                     {row.getVisibleCells().map((cell) => (
                         <TableCell
@@ -260,7 +250,6 @@ function TableRows({
                                 }
                             }}
                             className={cn(
-                                'bg-background group-hover/row:bg-muted group-data-[state=selected]/row:bg-muted',
                                 cell.column.columnDef.meta?.className,
                                 cell.column.columnDef.meta?.tdClassName
                             )}

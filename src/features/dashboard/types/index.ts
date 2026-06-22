@@ -1,7 +1,9 @@
+import { PaginationMeta } from "@/types";
+
 export interface DashboardStats {
   totalStock: number;
-  lowStock: number;
-  modelsCount: number;
+  lowStockSkus: number;
+  activeModels: number;
 }
 
 export interface TransactionItem {
@@ -12,4 +14,10 @@ export interface TransactionItem {
   location: string;
   qty: string; 
   time: string;
+}
+
+export interface MainDashboardData {
+  overview: DashboardStats;
+  recentMovements: TransactionItem[];
+  pagination: PaginationMeta;
 }

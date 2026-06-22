@@ -8,6 +8,9 @@ import { usePathname, useSearchParams } from "next/navigation"
 import { ModelsProvider } from "./components/model-list-provider"
 import { useRouter } from "next/navigation"
 import { NavigateFn } from "@/hooks/use-table-url-state"
+import { useCallback, useMemo } from "react"
+// import { QueryModelParams } from "./types"
+import { ModelsQueryParams } from "./hooks/use-model-list-query"
 
 export function ModelListFeature() {
     // 1. Gunakan hook bawaan Next.js
@@ -15,41 +18,15 @@ export function ModelListFeature() {
     const pathname = usePathname()
     const searchParams = useSearchParams()
 
-    // Ubah ReadonlySearchParams milik Next.js menjadi Object biasa
-    const currentSearchObj = Object.fromEntries(searchParams.entries())
+    const currentSearchObj = useMemo(() => {
+        return Object.fromEntries(searchParams.entries())
+    }, [searchParams])
 
-    // 3. Buat Wrapper Function untuk prop navigate
-    const handleTableNavigate: NavigateFn = (opts) => {
-        const params = new URLSearchParams(searchParams.toString())
-        let nextParams = {}
-
-        if (typeof opts.search === 'function') {
-            nextParams = opts.search(currentSearchObj)
-        } else if (typeof opts.search === 'object' && opts.search !== null) {
-            nextParams = opts.search
-        }
-
-        // Terapkan penambahan/penghapusan filter ke URL
-        Object.entries(nextParams).forEach(([key, value]) => {
-            if (value === undefined || value === null || value === '') {
-                params.delete(key)
-            } else {
-                params.set(key, String(value))
-            }
-        })
-
-        const newUrl = `${pathname}?${params.toString()}`
-
-        // Update URL browser
-        if (opts.replace) {
-            router.replace(newUrl, { scroll: false })
-        } else {
-            router.push(newUrl, { scroll: false })
-        }
-    }
+    // 🌟 OPTIMASI 2: Gunakan useCallback 
+    // Agar memori tidak membuat ulang fungsi ini setiap kali layar di-render
 
     return (
-        <Card className="border border-slate-200 bg-white rounded-xl overflow-hidden">
+        <Card className="border-none shadow-xl bg-white rounded-xl overflow-hidden">
             <CardHeader className="p-6 pb-2">
                 <div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6'>
                     <div>
@@ -61,8 +38,9 @@ export function ModelListFeature() {
                         </p>
                     </div>
                     <div>
-                        <Button 
-                            className="bg-[#2b4cc4] hover:bg-[#233da1] text-white px-4 py-2 rounded-lg font-medium transition-all"
+                        <Button
+                            variant="default"
+                            className="h-10 px-4"
                             onClick={() => router.push('/model/add')}
                         >
                             <Plus className='mr-2 h-4 w-4' />
@@ -73,8 +51,8 @@ export function ModelListFeature() {
                 <hr />
             </CardHeader>
             <div className="p-6 pt-2 space-y-4">
-                {/* 4. Oper objek search dan fungsi jembatannya ke tabel */}
-                <ModelTable search={currentSearchObj} navigate={handleTableNavigate} />
+                {/* 4. ModelTable sekarang menggunakan ModelsProvider untuk search/navigate */}
+                <ModelTable />
             </div>
         </Card>
     )
@@ -82,8 +60,20 @@ export function ModelListFeature() {
 
 
 function Models() {
+    const searchParams = useSearchParams()
+
+    const queryParams: ModelsQueryParams = useMemo(() => ({
+        page: searchParams.get('page') ? Number(searchParams.get('page')) : undefined,
+        limit: searchParams.get('limit') ? Number(searchParams.get('limit')) : 9999,
+        search: searchParams.get('search') || undefined,
+        categoryId: searchParams.get('category_id') || undefined,
+        groupId: searchParams.get('group_id') || undefined,
+        sortBy: searchParams.get('sortBy') || undefined,
+        sortOrder: (searchParams.get('sortOrder') as 'asc' | 'desc') || undefined,
+    }), [searchParams]) // Hanya hitung ulang jika URL berubah
     return (
-        <ModelsProvider>
+
+        <ModelsProvider paginationParams={queryParams}>
             <ModelListFeature />
         </ModelsProvider>
     );

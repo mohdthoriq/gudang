@@ -1,27 +1,27 @@
 export interface PaginationMeta {
   page: number
   limit: number
-  total: number
-  total_pages: number
+  totalItems: number
+  totalPages: number
 }
 
 export interface PaginatedResult<T> {
-  items: T[]
+  data: T[]
   pagination: PaginationMeta
 }
 
 export function buildPaginationMeta(params: {
   page: number
   limit: number
-  total: number
+  totalItems: number
 }): PaginationMeta {
-  const { page, limit, total } = params
-  const totalPages = Math.max(1, Math.ceil(total / limit))
+  const { page, limit, totalItems } = params
+  const total_pages = Math.max(1, Math.ceil(totalItems / limit))
 
   return {
     page,
     limit: limit,
-    total,
-    total_pages: totalPages,
+    totalItems,
+    totalPages : total_pages,
   }
 }

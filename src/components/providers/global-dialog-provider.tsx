@@ -1,6 +1,7 @@
 "use client"
 
 import { useGlobalDialogStore } from '@/stores/global-dialog-store'
+// import { ModelActionDialog } from '@/app/components/dialog/model-action.dialog'
 // Import komponen dialog Anda di sini
 
 export function GlobalDialogProvider() {
@@ -35,7 +36,7 @@ export function GlobalDialogProvider() {
             )
           case 'model-form':
             return (
-              /* <ModelActionDialog key={id} {...commonProps} currentRow={data} /> */
+              // <ModelActionDialog key={id} {...commonProps} currentRow={data} /> 
               null
             )
           case 'variant-form':

@@ -23,7 +23,7 @@ export function DataTableViewOptions<TData>({
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button
-          variant='outline'
+          variant='soft'
           size='sm'
           className='hidden h-9 gap-2 lg:flex border-slate-200 text-slate-600'
         >

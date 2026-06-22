@@ -3,34 +3,49 @@
 import { usePathname } from "next/navigation";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
-
-/**
- * FILE: src/features/layout/components/app-header.tsx
- * KEGUNAAN: Menampilkan header atas, judul halaman, dan tombol penutup sidebar.
- * EDIT DI SINI: Jika ingin mengubah posisi tombol toggle atau gaya judul halaman.
- */
 import { Bell, Search, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSearch } from "@/context/search-provider";
+import { Header } from "@/components/layout/header";
 
 export const AppHeader = () => {
   const pathname = usePathname();
   const { setOpen } = useSearch();
 
-  const pageTitle = pathname.split("/").pop()?.replace(/-/g, " ") || "Dashboard";
+  // Fungsi untuk membuat breadcrumb title
+  // const getPageTitle = (path: string) => {
+  //   const segments = path.split("/").filter(Boolean);
+    
+  //   if (segments.length === 0) return "Dashboard";
+
+  //   const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  //   const formattedSegments = segments.map((segment) => {
+  //     if (uuidRegex.test(segment)) {
+  //       return "Detail";
+  //     }
+  //     return segment.replace(/-/g, " ");
+  //   });
+
+  //   return formattedSegments.join(" > ");
+  // };
+
+  // const pageTitle = getPageTitle(pathname);
 
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between border-b border-border px-6 bg-white sticky top-0 z-50">
+    <Header fixed className="bg-white border-b border-border shadow-none">
+      {/* KIRI: Sidebar trigger & Title */}
       <div className="flex items-center gap-2">
         <SidebarTrigger className="-ml-1" />
         <Separator orientation="vertical" className="mr-2 h-4" />
-        <h1 className="text-xl font-bold capitalize text-foreground tracking-tight">
+        {/* <h1 className="text-xl font-bold capitalize text-foreground tracking-tight">
           {pageTitle}
-        </h1>
+        </h1> */}
       </div>
 
-      <div className="flex items-center gap-3">
-        {/* Global Search Trigger */}
+      {/* KANAN: Actions & Profile */}
+      {/* 3. Tambahkan 'ml-auto' di sini agar area kanan ini terdorong maksimal ke ujung */}
+      <div className="flex items-center gap-3 ml-auto">
         <Button 
           variant="ghost" 
           size="icon" 
@@ -56,7 +71,7 @@ export const AppHeader = () => {
           </Button>
         </div>
       </div>
-    </header>
+      
+    </Header>
   );
 };
-

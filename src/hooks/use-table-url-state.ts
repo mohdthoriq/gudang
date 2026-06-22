@@ -138,15 +138,24 @@ export function useTableUrlState(
   }, [search, pageKey, pageSizeKey, defaultPage, defaultPageSize])
 
   const onPaginationChange: OnChangeFn<PaginationState> = (updater) => {
-    const next = typeof updater === 'function' ? updater(pagination) : updater
+    const next =
+      typeof updater === 'function'
+        ? updater(pagination)
+        : updater
+
+    console.log('PAGINATION CHANGE', next)
+
     const nextPage = next.pageIndex + 1
     const nextPageSize = next.pageSize
+
     navigate({
       search: (prev) => ({
         ...(prev as SearchRecord),
         [pageKey]: nextPage <= defaultPage ? undefined : nextPage,
         [pageSizeKey]:
-          nextPageSize === defaultPageSize ? undefined : nextPageSize,
+          nextPageSize === defaultPageSize
+            ? undefined
+            : nextPageSize,
       }),
     })
   }
